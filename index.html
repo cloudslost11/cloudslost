@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLOUDS LOST</title>
+<meta name="description" content="CLOUDS LOST — IA e automação de processos com low-code. Em breve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm and confident: a brand about to open its doors
+   IDEA the logo's own story: a cloud dissolving into squares that drift away and clear the sky
+   PICTURE the symbol large, with a field of brand squares drifting off to the right
+   COLOUR one fixed night palette: navy ground #0A1A3F, white, light blue #6FA8FF
+   TYPE Poppins 700 for the name and "em breve", Poppins 400/500 for text
+   LAYOUT one screen: symbol, name and tagline, the "em breve" line, LinkedIn button; stacks on phones */
+:root{color-scheme:dark;--bg:#0A1A3F;--ink:#FFFFFF;--blue:#6FA8FF;--soft:#C9D8F5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{position:relative;min-height:100%;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;isolation:isolate}
+.fog{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.fog rect{fill:var(--blue)}
+.drift{animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(26px,-18px)}}
+.top{display:flex;align-items:center;gap:12px;padding:22px max(5vw,16px)}
+.top svg{width:46px;height:auto;display:block}
+.top b{font-weight:700;letter-spacing:.06em;font-size:15px}
+main{display:grid;align-content:center;justify-items:start;gap:0;padding:12px max(5vw,16px) 24px;max-width:1240px;width:100%;margin:0 auto}
+.mark{width:clamp(170px,30vw,300px);height:auto;display:block;margin-bottom:28px}
+.name{font-weight:700;font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:.04em;margin:0}
+.tag{font-weight:500;font-size:clamp(17px,2.2vw,22px);color:var(--blue);margin:10px 0 0}
+.soon{margin:clamp(28px,5vh,52px) 0 0;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.soon strong{font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.05}
+.soon span{font-size:17px;color:var(--soft)}
+.lead{max-width:34em;font-size:17px;color:var(--soft);margin:14px 0 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;color:var(--bg);background:var(--ink);transition:transform .15s,background .15s}
+.btn:hover{background:var(--blue);transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:600px){.top{padding-top:16px}.mark{margin-bottom:20px}.soon{gap:8px}}
+</style>
+<div class="stage">
+<svg class="fog" id="fog" aria-hidden="true"></svg>
+<header class="top"><svg viewBox="33 69.32 197.17 124.68" role="img" aria-label="Símbolo CLOUDS LOST"><defs><clipPath id="sna"><rect width="125" height="256"/></clipPath><clipPath id="sng"><rect x="125" y="62" width="14" height="14"/><rect x="125" y="80" width="14" height="14"/><rect x="125" y="98" width="14" height="14"/><rect x="125" y="116" width="14" height="14"/><rect x="125" y="134" width="14" height="14"/><rect x="125" y="152" width="14" height="14"/><rect x="125" y="170" width="14" height="14"/><rect x="125" y="188" width="14" height="14"/><rect x="143" y="62" width="14" height="14"/><rect x="143" y="80" width="14" height="14"/><rect x="143" y="98" width="14" height="14"/><rect x="143" y="116" width="14" height="14"/><rect x="143" y="134" width="14" height="14"/><rect x="143" y="152" width="14" height="14"/><rect x="143" y="170" width="14" height="14"/><rect x="143" y="188" width="14" height="14"/><rect x="161" y="62" width="14" height="14"/><rect x="161" y="80" width="14" height="14"/><rect x="161" y="116" width="14" height="14"/><rect x="161" y="134" width="14" height="14"/><rect x="161" y="152" width="14" height="14"/><rect x="161" y="170" width="14" height="14"/><rect x="161" y="188" width="14" height="14"/><rect x="179" y="62" width="14" height="14"/><rect x="179" y="80" width="14" height="14"/><rect x="179" y="116" width="14" height="14"/><rect x="179" y="134" width="14" height="14"/><rect x="179" y="152" width="14" height="14"/><rect x="179" y="170" width="14" height="14"/><rect x="179" y="188" width="14" height="14"/><rect x="197" y="62" width="14" height="14"/><rect x="197" y="80" width="14" height="14"/><rect x="197" y="98" width="14" height="14"/><rect x="197" y="134" width="14" height="14"/><rect x="197" y="152" width="14" height="14"/><rect x="197" y="170" width="14" height="14"/><rect x="197" y="188" width="14" height="14"/><rect x="215" y="62" width="14" height="14"/><rect x="215" y="80" width="14" height="14"/><rect x="215" y="98" width="14" height="14"/><rect x="215" y="116" width="14" height="14"/><rect x="215" y="134" width="14" height="14"/><rect x="215" y="152" width="14" height="14"/><rect x="215" y="170" width="14" height="14"/><rect x="215" y="188" width="14" height="14"/><rect x="233" y="62" width="14" height="14"/><rect x="233" y="80" width="14" height="14"/><rect x="233" y="98" width="14" height="14"/><rect x="233" y="116" width="14" height="14"/><rect x="233" y="134" width="14" height="14"/><rect x="233" y="152" width="14" height="14"/><rect x="233" y="170" width="14" height="14"/><rect x="233" y="188" width="14" height="14"/><rect x="251" y="62" width="14" height="14"/><rect x="251" y="80" width="14" height="14"/><rect x="251" y="98" width="14" height="14"/><rect x="251" y="116" width="14" height="14"/><rect x="251" y="134" width="14" height="14"/><rect x="251" y="152" width="14" height="14"/><rect x="251" y="170" width="14" height="14"/><rect x="251" y="188" width="14" height="14"/></clipPath><mask id="snm" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><path d="M153.17 136.01 A28.8 28.8 0 1 1 121.99 113.36" fill="none" stroke="#000" stroke-width="11.52" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M109.64 142 L121.16 153.52 L148.04 126.64" fill="none" stroke="#000" stroke-width="10.37" stroke-linecap="butt" stroke-linejoin="miter"/></mask></defs><g mask="url(#snm)"><g clip-path="url(#sna)"><g fill="#FFFFFF"><circle cx="67" cy="160" r="32"/><circle cx="117" cy="124" r="52"/><circle cx="179" cy="150" r="42"/><rect x="67" y="150" width="112" height="42" rx="0"/></g></g><g clip-path="url(#sng)"><g fill="#6FA8FF"><circle cx="67" cy="160" r="32"/><circle cx="117" cy="124" r="52"/><circle cx="179" cy="150" r="42"/><rect x="67" y="150" width="112" height="42" rx="0"/></g></g><rect x="184.74" y="92.42" width="14" height="14" fill="#6FA8FF"/><rect x="215.17" y="111.59" width="12" height="12" fill="#6FA8FF"/><rect x="176.72" y="73.32" width="10" height="10" fill="#6FA8FF"/></g></svg><b>CLOUDS LOST</b></header>
+<main>
+<div class="mark"><svg viewBox="33 69.32 197.17 124.68" role="img" aria-label="Símbolo CLOUDS LOST"><defs><clipPath id="sha"><rect width="125" height="256"/></clipPath><clipPath id="shg"><rect x="125" y="62" width="14" height="14"/><rect x="125" y="80" width="14" height="14"/><rect x="125" y="98" width="14" height="14"/><rect x="125" y="116" width="14" height="14"/><rect x="125" y="134" width="14" height="14"/><rect x="125" y="152" width="14" height="14"/><rect x="125" y="170" width="14" height="14"/><rect x="125" y="188" width="14" height="14"/><rect x="143" y="62" width="14" height="14"/><rect x="143" y="80" width="14" height="14"/><rect x="143" y="98" width="14" height="14"/><rect x="143" y="116" width="14" height="14"/><rect x="143" y="134" width="14" height="14"/><rect x="143" y="152" width="14" height="14"/><rect x="143" y="170" width="14" height="14"/><rect x="143" y="188" width="14" height="14"/><rect x="161" y="62" width="14" height="14"/><rect x="161" y="80" width="14" height="14"/><rect x="161" y="116" width="14" height="14"/><rect x="161" y="134" width="14" height="14"/><rect x="161" y="152" width="14" height="14"/><rect x="161" y="170" width="14" height="14"/><rect x="161" y="188" width="14" height="14"/><rect x="179" y="62" width="14" height="14"/><rect x="179" y="80" width="14" height="14"/><rect x="179" y="116" width="14" height="14"/><rect x="179" y="134" width="14" height="14"/><rect x="179" y="152" width="14" height="14"/><rect x="179" y="170" width="14" height="14"/><rect x="179" y="188" width="14" height="14"/><rect x="197" y="62" width="14" height="14"/><rect x="197" y="80" width="14" height="14"/><rect x="197" y="98" width="14" height="14"/><rect x="197" y="134" width="14" height="14"/><rect x="197" y="152" width="14" height="14"/><rect x="197" y="170" width="14" height="14"/><rect x="197" y="188" width="14" height="14"/><rect x="215" y="62" width="14" height="14"/><rect x="215" y="80" width="14" height="14"/><rect x="215" y="98" width="14" height="14"/><rect x="215" y="116" width="14" height="14"/><rect x="215" y="134" width="14" height="14"/><rect x="215" y="152" width="14" height="14"/><rect x="215" y="170" width="14" height="14"/><rect x="215" y="188" width="14" height="14"/><rect x="233" y="62" width="14" height="14"/><rect x="233" y="80" width="14" height="14"/><rect x="233" y="98" width="14" height="14"/><rect x="233" y="116" width="14" height="14"/><rect x="233" y="134" width="14" height="14"/><rect x="233" y="152" width="14" height="14"/><rect x="233" y="170" width="14" height="14"/><rect x="233" y="188" width="14" height="14"/><rect x="251" y="62" width="14" height="14"/><rect x="251" y="80" width="14" height="14"/><rect x="251" y="98" width="14" height="14"/><rect x="251" y="116" width="14" height="14"/><rect x="251" y="134" width="14" height="14"/><rect x="251" y="152" width="14" height="14"/><rect x="251" y="170" width="14" height="14"/><rect x="251" y="188" width="14" height="14"/></clipPath><mask id="shm" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><path d="M153.17 136.01 A28.8 28.8 0 1 1 121.99 113.36" fill="none" stroke="#000" stroke-width="11.52" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M109.64 142 L121.16 153.52 L148.04 126.64" fill="none" stroke="#000" stroke-width="10.37" stroke-linecap="butt" stroke-linejoin="miter"/></mask></defs><g mask="url(#shm)"><g clip-path="url(#sha)"><g fill="#FFFFFF"><circle cx="67" cy="160" r="32"/><circle cx="117" cy="124" r="52"/><circle cx="179" cy="150" r="42"/><rect x="67" y="150" width="112" height="42" rx="0"/></g></g><g clip-path="url(#shg)"><g fill="#6FA8FF"><circle cx="67" cy="160" r="32"/><circle cx="117" cy="124" r="52"/><circle cx="179" cy="150" r="42"/><rect x="67" y="150" width="112" height="42" rx="0"/></g></g><rect x="184.74" y="92.42" width="14" height="14" fill="#6FA8FF"/><rect x="215.17" y="111.59" width="12" height="12" fill="#6FA8FF"/><rect x="176.72" y="73.32" width="10" height="10" fill="#6FA8FF"/></g></svg></div>
+<h1 class="name">CLOUDS LOST</h1>
+<p class="tag">Lose the clouds. Find the way.</p>
+<div class="soon"><strong>Em breve.</strong><span>Vem aí novidades.</span></div>
+<p class="lead">IA e automação de processos com low-code, para as rotinas operacionais da sua empresa rodarem sozinhas e o seu time voltar a focar no que importa.</p>
+<div class="cta">
+<a class="btn" href="https://www.linkedin.com/search/results/all/?keywords=Mariana%20Torres%20CLOUDS%20LOST" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>Fale com a Mariana no LinkedIn</a>
+</div>
+</main>
+<footer><span>Mariana Torres · Fundadora</span><span>© CLOUDS LOST</span></footer>
+</div>
+<script>
+{
+const s=document.getElementById('fog');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;
+  let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  const size=W<600?14:20,step=size*1.45;
+  const phone=W<600;const x0=W*(phone?0.78:0.52);
+  let out='';
+  for(let x=x0;x<W+step;x+=step){
+    const t=(x-x0)/(W-x0||1);
+    for(let y=0;y<H;y+=step){
+      if(r()>0.12+0.6*t**1.3) continue;
+      const op=(0.06+0.34*t)*(0.55+r()*0.45)*(phone?0.6:1);
+      out+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size}" height="${size}" opacity="${op.toFixed(2)}"/>`;
+    }
+  }
+  s.innerHTML=`<g class="drift">${out}</g>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
