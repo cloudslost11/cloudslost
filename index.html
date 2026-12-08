@@ -212,6 +212,69 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:820px){.heromark{max-width:230px;margin:0}}
 
 
+
+/* ---------- hero aurora (soft moving blue light) ---------- */
+.aurora{position:absolute;inset:-20% -10% -10% -10%;z-index:-2;pointer-events:none;filter:blur(60px);opacity:.9}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:48%;top:8%;background:radial-gradient(closest-side,rgba(47,107,255,.55),transparent);animation:au1 16s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:34vw;height:34vw;left:68%;top:40%;background:radial-gradient(closest-side,rgba(111,168,255,.45),transparent);animation:au2 19s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:30vw;height:30vw;left:20%;top:55%;background:radial-gradient(closest-side,rgba(47,107,255,.25),transparent);animation:au3 22s ease-in-out infinite alternate}
+@keyframes au1{to{transform:translate(-12vw,8vh) scale(1.15)}}
+@keyframes au2{to{transform:translate(-8vw,-10vh) scale(.85)}}
+@keyframes au3{to{transform:translate(14vw,-6vh) scale(1.2)}}
+
+/* ---------- scenario canvas (animated workflow) ---------- */
+.scn{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(111,168,255,.25);
+  background:radial-gradient(rgba(111,168,255,.16) 1.2px,transparent 1.2px) 0 0/22px 22px,linear-gradient(180deg,#0E2350,#0A1A3F);
+  box-shadow:0 60px 120px -60px rgba(0,0,0,.8);transform:scale(var(--z,1));transform-origin:50% 0;transition:transform .1s linear}
+.scn::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 40%,rgba(47,107,255,.22),transparent 70%);pointer-events:none}
+.scnbar{position:relative;display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(111,168,255,.15);font-size:13px;color:#C9D8F5}
+.scnbar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.scnbar b{margin-left:8px;color:#fff;font-weight:600}
+.scnbar .live{margin-left:auto}
+.scn svg{position:relative;display:block;width:100%;height:auto}
+.scn .edge{fill:none;stroke:rgba(111,168,255,.35);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.scn .lbl{fill:#fff;font:600 15px Poppins,sans-serif;text-anchor:middle}
+.scn .sub{fill:#C9D8F5;font:400 12px Poppins,sans-serif;text-anchor:middle}
+.scn .tagbox{fill:rgba(255,255,255,.06);stroke:rgba(111,168,255,.3)}
+.scn .tagtx{fill:#C9D8F5;font:500 12px Poppins,sans-serif;text-anchor:middle}
+.scnfoot{position:relative;display:flex;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid rgba(111,168,255,.15)}
+.scnfoot span{font-size:12.5px;color:#C9D8F5;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(111,168,255,.18)}
+.scnfoot span b{color:#5BE49B;font-weight:600}
+@media (max-width:700px){.scn .sub{display:none}.scn .lbl{font-size:20px}}
+
+/* gradient border glow on cards (rotating light) */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:conic-gradient(from var(--ang),transparent 0 70%,var(--blue) 85%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3s linear infinite}
+.card:hover::after{opacity:1}
+@keyframes spin{to{--ang:360deg}}
+
+
+/* ---------- services with scenario canvases ---------- */
+.svctabs{margin-bottom:22px}
+.svcp[hidden]{display:none}
+.svcp.show{animation:pin .6s var(--ease)}
+.svct{display:grid;grid-template-columns:1fr auto;gap:12px 40px;align-items:end;margin-bottom:22px}
+.svct h3{font-size:clamp(22px,2.4vw,28px);grid-column:1}
+.svct p{color:var(--soft);font-size:16.5px;grid-column:1;max-width:40em}
+.chips{grid-column:2;grid-row:1/3;list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chips li{font-size:14px;padding:8px 14px;border-radius:999px;background:rgba(111,168,255,.1);border:1px solid rgba(111,168,255,.25);white-space:nowrap}
+@media (max-width:900px){.svct{grid-template-columns:1fr}.chips{grid-column:1;grid-row:auto;display:flex;flex-wrap:wrap}.chips li{white-space:normal}}
+.scnwrap{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){.scnwrap svg{min-width:760px}}
+.scn .rcard{fill:rgba(255,255,255,.06);stroke:rgba(111,168,255,.35)}
+.scn .ct{fill:#fff;font:600 14px Poppins,sans-serif}
+.scn .cv{fill:#fff;font:500 13px Poppins,sans-serif}
+.scn .cs{font:600 12px Poppins,sans-serif;fill:#C9D8F5}
+.scn .th{fill:#C9D8F5;font:600 11px Poppins,sans-serif}
+.scn .kp{fill:rgba(111,168,255,.1);stroke:rgba(111,168,255,.3)}
+.scn .ks{fill:#C9D8F5;font:400 11px Poppins,sans-serif}
+.scn .kv{fill:#fff;font:700 15px Poppins,sans-serif}
+.svcp .scn{transform:none}
+
 /* ---------- tools strip ---------- */
 .tools{border-top:1px solid var(--line);padding:28px 0;overflow:hidden}
 .tools p{text-align:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
@@ -467,6 +530,7 @@ html:not(.assembling) .isvg{display:none}
 
 <main>
 <section class="hero" id="inicio">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <svg class="fog" id="fog" aria-hidden="true"></svg>
   <div class="wrap">
     <div class="in-seq">
@@ -489,158 +553,29 @@ html:not(.assembling) .isvg{display:none}
     <div class="head reveal">
       <p class="eyebrow">Serviços</p>
       <h2>O que a Clouds Lost faz pela sua empresa</h2>
-      <p>Soluções sob medida, com ferramentas acessíveis, pensadas para o tamanho e a realidade do seu negócio.</p>
+      <p>Cada solução vira um fluxo que roda sozinho. Escolha um serviço e veja como ele funciona.</p>
     </div>
-    <div class="cards">
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/></svg></div>
-        <h3>Automação de processos</h3>
-        <p>Com IA e ferramentas low-code, as tarefas manuais e repetitivas passam a rodar sozinhas, com menos erro e mais rapidez.</p>
-        <ul><li>Fluxos entre sistemas, planilhas e e-mail</li><li>Assistentes com IA para triagem e respostas</li><li>Aprovações e solicitações automáticas</li></ul>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></div>
-        <h3>Painéis e indicadores</h3>
-        <p>Os números que importam para o seu negócio reunidos num painel claro e atualizado, para acompanhar tudo sem montar relatório à mão.</p>
-        <ul><li>Vendas, financeiro e operação</li><li>Metas e acompanhamento</li><li>Acesso no computador e no celular</li></ul>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></div>
-        <h3>Cruzamento de dados</h3>
-        <p>Informações espalhadas em sistemas e planilhas diferentes, conectadas para mostrar o que estava escondido e apoiar as decisões.</p>
-        <ul><li>Integração de várias fontes</li><li>Dados organizados e confiáveis</li><li>Respostas para perguntas do negócio</li></ul>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 13l2 2 4-4"/></svg></div>
-        <h3>Auditorias automatizadas</h3>
-        <p>Conferências que hoje são feitas à mão, como cruzar informações entre ferramentas e sistemas, passam a rodar sozinhas e apontam as divergências.</p>
-        <ul><li>Cruzamento entre sistemas e planilhas</li><li>Alertas de inconsistências</li><li>Evidências organizadas para auditoria</li></ul>
-      </article>
+    <div class="tabs svctabs reveal" role="tablist" aria-label="Serviços">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="s-auto" id="ts-auto">Automação de processos</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="s-aud" id="ts-aud" tabindex="-1">Auditorias automatizadas</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="s-ind" id="ts-ind" tabindex="-1">Painéis e indicadores</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="s-cruz" id="ts-cruz" tabindex="-1">Cruzamento de dados</button>
     </div>
-    <p class="more reveal"><b>E vem mais por aí.</b> Novas soluções serão anunciadas em breve.</p>
+    <div class="reveal svcwrap" id="svcwrap">
+      <div class="svcp" role="tabpanel" id="s-auto" aria-labelledby="ts-auto"><div class="svct"><h3>Automação de processos</h3><p>Com IA e ferramentas low-code, as tarefas manuais e repetitivas passam a rodar sozinhas, com regras e caminhos para cada situação.</p><ul class="chips"><li>Fluxos entre sistemas, planilhas e e-mail</li><li>Agentes de IA que leem e validam</li><li>Aprovações e avisos no celular</li></ul></div><div class="scn"><div class="scnbar"><i></i><i></i><i></i><b>Cenário · Pedido de compra</b><span class="live"><i></i>Rodando</span></div><div class="scnwrap"><svg viewBox="0 0 1030 490" role="img"><defs><path id="sae0" d="M110 230 C215.0 230 215.0 230 320 230"/><path id="sae1" d="M320 230 C415.0 230 415.0 230 510 230"/><path id="sae2" d="M510 230 C605.0 230 605.0 120 700 120"/><path id="sae3" d="M510 230 C605.0 230 605.0 350 700 350"/><path id="sae4" d="M700 120 C810.0 120 810.0 120 920 120"/><path id="sae5" d="M700 350 C810.0 350 810.0 350 920 350"/><radialGradient id="sadg"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#B9D3FF"/><stop offset="1" stop-color="#6FA8FF" stop-opacity="0"/></radialGradient></defs><path class="edge" d="M110 230 C215.0 230 215.0 230 320 230"/><path class="edge" d="M320 230 C415.0 230 415.0 230 510 230"/><path class="edge" d="M510 230 C605.0 230 605.0 120 700 120"/><path class="edge" d="M510 230 C605.0 230 605.0 350 700 350"/><path class="edge" d="M700 120 C810.0 120 810.0 120 920 120"/><path class="edge" d="M700 350 C810.0 350 810.0 350 920 350"/><rect class="tagbox" x="560.0" y="140" width="96" height="26" rx="13"/><text class="tagtx" x="608" y="158">até R$ 5 mil</text><rect class="tagbox" x="560.0" y="296" width="96" height="26" rx="13"/><text class="tagtx" x="608" y="314">acima disso</text><g transform="translate(110 230)"><circle r="60" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0;0;0;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="46;46;50;72;72" keyTimes="0;0;0;0;1"/></circle><circle r="46" fill="#2F6BFF"/><circle r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></g><text class="lbl" y="76">Pedido</text><text class="sub" y="94">formulário</text></g><g transform="translate(320 230)"><circle r="60" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.1657;0.1667;0.2867;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="46;46;50;72;72" keyTimes="0;0.1657;0.1667;0.2867;1"/></circle><circle r="46" fill="#4F86FF"/><circle r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z"/><path d="M19 17l.9 2.1L22 20l-2.1.9L19 23l-.9-2.1L16 20l2.1-.9z"/></g><text class="lbl" y="76">Agente de IA</text><text class="sub" y="94">entende e valida</text></g><g transform="translate(510 230)"><circle r="46" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.3323;0.3333;0.4533;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="32;32;36;58;58" keyTimes="0;0.3323;0.3333;0.4533;1"/></circle><circle r="32" fill="#1b3f8f"/><circle r="32" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><path d="M4 12h6M10 12l8-7M10 12l8 7M15 5h3v3M15 19h3v-3"/></g></g><g transform="translate(700 120)"><circle r="60" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.4990;0.5000;0.6200;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="46;46;50;72;72" keyTimes="0;0.4990;0.5000;0.6200;1"/></circle><circle r="46" fill="#2F6BFF"/><circle r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></g><text class="lbl" y="76">Planilha</text><text class="sub" y="94">registra o pedido</text></g><g transform="translate(700 350)"><circle r="60" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.4990;0.5000;0.6200;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="46;46;50;72;72" keyTimes="0;0.4990;0.5000;0.6200;1"/></circle><circle r="46" fill="#4F86FF"/><circle r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 4-6 8-6"/><path d="M14 18l3 3 6-6"/></g><text class="lbl" y="76">Aprovação</text><text class="sub" y="94">gestor no celular</text></g><g transform="translate(920 120)"><circle r="60" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.6657;0.6667;0.7867;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="46;46;50;72;72" keyTimes="0;0.6657;0.6667;0.7867;1"/></circle><circle r="46" fill="#6FA8FF"/><circle r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></g><text class="lbl" y="76">Painel</text><text class="sub" y="94">indicadores</text></g><g transform="translate(920 350)"><circle r="60" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.6657;0.6667;0.7867;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="46;46;50;72;72" keyTimes="0;0.6657;0.6667;0.7867;1"/></circle><circle r="46" fill="#2F6BFF"/><circle r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></g><text class="lbl" y="76">WhatsApp</text><text class="sub" y="94">avisa o cliente</text></g><circle r="9" fill="url(#sadg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0000;0.1667;1"><mpath href="#sae0"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0100;0.1567;0.1667;1"/></circle><circle r="9" fill="url(#sadg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1667;0.3333;1"><mpath href="#sae1"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1667;0.1767;0.3233;0.3333;1"/></circle><circle r="9" fill="url(#sadg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3333;0.5000;1"><mpath href="#sae2"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3433;0.4900;0.5000;1"/></circle><circle r="9" fill="url(#sadg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3333;0.5000;1"><mpath href="#sae3"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3433;0.4900;0.5000;1"/></circle><circle r="9" fill="url(#sadg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5000;0.6667;1"><mpath href="#sae4"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5000;0.5100;0.6567;0.6667;1"/></circle><circle r="9" fill="url(#sadg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5000;0.6667;1"><mpath href="#sae5"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5000;0.5100;0.6567;0.6667;1"/></circle></svg></div><div class="scnfoot"><span>Execuções hoje: <b>128</b></span><span>Tempo médio: <b>4 s</b></span><span>Erros: <b>0</b></span><span>Exemplo ilustrativo</span></div></div></div>
+      <div class="svcp" role="tabpanel" id="s-aud" aria-labelledby="ts-aud" hidden><div class="svct"><h3>Auditorias automatizadas</h3><p>Os dados de ferramentas diferentes são cruzados automaticamente. Só as divergências chegam até você, já com a evidência.</p><ul class="chips"><li>Cruza sistemas, notas e planilhas</li><li>Aponta o que não bate e por quê</li><li>Evidências organizadas para a auditoria</li></ul></div><div class="scn"><div class="scnbar"><i></i><i></i><i></i><b>Cenário · Pedidos × Notas fiscais</b><span class="live"><i></i>Rodando</span></div><div class="scnwrap"><svg viewBox="0 0 1030 490" role="img"><defs><path id="sbe0" d="M100 110 C205.0 110 205.0 230 310 230"/><path id="sbe1" d="M100 350 C205.0 350 205.0 230 310 230"/><path id="sbe2" d="M310 230 C405.0 230 405.0 230 500 230"/><path id="sbe3" d="M500 230 C590.0 230 590.0 110 680 110"/><path id="sbe4" d="M500 230 C590.0 230 590.0 350 680 350"/><path id="sbe5" d="M680 110 C746.0 110 746.0 200 812 200"/><path id="sbe6" d="M680 350 C746.0 350 746.0 270 812 270"/><radialGradient id="sbdg"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#B9D3FF"/><stop offset="1" stop-color="#6FA8FF" stop-opacity="0"/></radialGradient></defs><path class="edge" d="M100 110 C205.0 110 205.0 230 310 230"/><path class="edge" d="M100 350 C205.0 350 205.0 230 310 230"/><path class="edge" d="M310 230 C405.0 230 405.0 230 500 230"/><path class="edge" d="M500 230 C590.0 230 590.0 110 680 110"/><path class="edge" d="M500 230 C590.0 230 590.0 350 680 350"/><path class="edge" d="M680 110 C746.0 110 746.0 200 812 200"/><path class="edge" d="M680 350 C746.0 350 746.0 270 812 270"/><rect class="tagbox" x="548.0" y="137" width="80" height="26" rx="13"/><text class="tagtx" x="588" y="155">confere</text><rect class="tagbox" x="543.0" y="299" width="90" height="26" rx="13"/><text class="tagtx" x="588" y="317">divergente</text><g transform="translate(100 110)"><circle r="58" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0;0;0;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="44;44;48;70;70" keyTimes="0;0;0;0;1"/></circle><circle r="44" fill="#2F6BFF"/><circle r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g><text class="lbl" y="74">Sistema</text><text class="sub" y="92">pedidos do mês</text></g><g transform="translate(100 350)"><circle r="58" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0;0;0;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="44;44;48;70;70" keyTimes="0;0;0;0;1"/></circle><circle r="44" fill="#4F86FF"/><circle r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></g><text class="lbl" y="74">Notas fiscais</text><text class="sub" y="92">XML e PDF</text></g><g transform="translate(310 230)"><circle r="60" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.1657;0.1667;0.2867;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="46;46;50;72;72" keyTimes="0;0.1657;0.1667;0.2867;1"/></circle><circle r="46" fill="#2F6BFF"/><circle r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 6c4 0 4 6 6 6M9 18c4 0 4-6 6-6"/></g><text class="lbl" y="76">Cruzamento</text><text class="sub" y="94">item a item</text></g><g transform="translate(500 230)"><circle r="46" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.3323;0.3333;0.4533;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="32;32;36;58;58" keyTimes="0;0.3323;0.3333;0.4533;1"/></circle><circle r="32" fill="#1b3f8f"/><circle r="32" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><path d="M4 12h6M10 12l8-7M10 12l8 7M15 5h3v3M15 19h3v-3"/></g></g><g transform="translate(680 110)"><circle r="58" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.4990;0.5000;0.6200;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="44;44;48;70;70" keyTimes="0;0.4990;0.5000;0.6200;1"/></circle><circle r="44" fill="#4F86FF"/><circle r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><path d="M9 2h6l1 2h3v18H5V4h3z"/><path d="M9 13l2 2 4-4"/></g><text class="lbl" y="74">Evidências</text><text class="sub" y="92">salvas na pasta</text></g><g transform="translate(680 350)"><circle r="58" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.4990;0.5000;0.6200;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="44;44;48;70;70" keyTimes="0;0.4990;0.5000;0.6200;1"/></circle><circle r="44" fill="#2F6BFF"/><circle r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></g><text class="lbl" y="74">Alerta</text><text class="sub" y="92">ao responsável</text></g><g transform="translate(812 150)"><rect class="rcard" width="204" height="170" rx="16"/><text class="ct" x="16" y="30">Relatório da auditoria</text><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5000;0.5667;0.9333;0.9833;1"/><circle cx="24" cy="60" r="7" fill="#5BE49B"/><text class="cv" x="40" y="65">310 conferem</text></g><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5500;0.6167;0.9333;0.9833;1"/><circle cx="24" cy="90" r="7" fill="#FF9B8A"/><text class="cv" x="40" y="95">2 divergências</text></g><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6000;0.6667;0.9333;0.9833;1"/><rect x="14" y="112" width="176" height="40" rx="10" fill="rgba(255,155,138,.12)" stroke="rgba(255,155,138,.5)"/><text class="cs" x="26" y="137">#4022 · valor diverge</text></g></g><circle r="9" fill="url(#sbdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0000;0.1667;1"><mpath href="#sbe0"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0100;0.1567;0.1667;1"/></circle><circle r="9" fill="url(#sbdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0000;0.1667;1"><mpath href="#sbe1"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0100;0.1567;0.1667;1"/></circle><circle r="9" fill="url(#sbdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1667;0.3333;1"><mpath href="#sbe2"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1667;0.1767;0.3233;0.3333;1"/></circle><circle r="9" fill="url(#sbdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3333;0.5000;1"><mpath href="#sbe3"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3433;0.4900;0.5000;1"/></circle><circle r="9" fill="url(#sbdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3333;0.5000;1"><mpath href="#sbe4"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3433;0.4900;0.5000;1"/></circle><circle r="9" fill="url(#sbdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5000;0.6667;1"><mpath href="#sbe5"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5000;0.5100;0.6567;0.6667;1"/></circle><circle r="9" fill="url(#sbdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.5000;0.6667;1"><mpath href="#sbe6"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5000;0.5100;0.6567;0.6667;1"/></circle></svg></div><div class="scnfoot"><span>Registros conferidos: <b>312</b></span><span>Divergências: <b>2</b></span><span>Tempo: <b>1 min</b></span><span>Exemplo ilustrativo</span></div></div></div>
+      <div class="svcp" role="tabpanel" id="s-ind" aria-labelledby="ts-ind" hidden><div class="svct"><h3>Painéis e indicadores</h3><p>Os números do negócio reunidos num painel que se atualiza sozinho, com metas e alertas. Você abre e já sabe como está a empresa.</p><ul class="chips"><li>Vendas, financeiro e operação</li><li>Atualização automática</li><li>No computador e no celular</li></ul></div><div class="scn"><div class="scnbar"><i></i><i></i><i></i><b>Cenário · Painel do mês</b><span class="live"><i></i>Rodando</span></div><div class="scnwrap"><svg viewBox="0 0 1030 490" role="img"><defs><path id="sce0" d="M90 70 C205.0 70 205.0 230 320 230"/><path id="sce1" d="M90 230 C205.0 230 205.0 230 320 230"/><path id="sce2" d="M90 390 C205.0 390 205.0 230 320 230"/><path id="sce3" d="M320 230 C425.0 230 425.0 230 530 230"/><path id="sce4" d="M530 230 C625.0 230 625.0 225 720 225"/><radialGradient id="scdg"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#B9D3FF"/><stop offset="1" stop-color="#6FA8FF" stop-opacity="0"/></radialGradient></defs><path class="edge" d="M90 70 C205.0 70 205.0 230 320 230"/><path class="edge" d="M90 230 C205.0 230 205.0 230 320 230"/><path class="edge" d="M90 390 C205.0 390 205.0 230 320 230"/><path class="edge" d="M320 230 C425.0 230 425.0 230 530 230"/><path class="edge" d="M530 230 C625.0 230 625.0 225 720 225"/><g transform="translate(90 70)"><circle r="48" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0;0;0;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="34;34;38;60;60" keyTimes="0;0;0;0;1"/></circle><circle r="34" fill="#2F6BFF"/><circle r="34" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6"/></g><text class="lbl" y="64">Vendas</text><text class="sub" y="82">sistema</text></g><g transform="translate(90 230)"><circle r="48" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0;0;0;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="34;34;38;60;60" keyTimes="0;0;0;0;1"/></circle><circle r="34" fill="#4F86FF"/><circle r="34" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></g><text class="lbl" y="64">Financeiro</text><text class="sub" y="82">planilhas</text></g><g transform="translate(90 390)"><circle r="48" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0;0;0;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="34;34;38;60;60" keyTimes="0;0;0;0;1"/></circle><circle r="34" fill="#2F6BFF"/><circle r="34" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></g><text class="lbl" y="64">Operação</text><text class="sub" y="82">formulários</text></g><g transform="translate(320 230)"><circle r="60" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.1657;0.1667;0.2867;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="46;46;50;72;72" keyTimes="0;0.1657;0.1667;0.2867;1"/></circle><circle r="46" fill="#4F86FF"/><circle r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g><text class="lbl" y="76">Coleta</text><text class="sub" y="94">todo dia às 6h</text></g><g transform="translate(530 230)"><circle r="60" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.3323;0.3333;0.4533;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="46;46;50;72;72" keyTimes="0;0.3323;0.3333;0.4533;1"/></circle><circle r="46" fill="#2F6BFF"/><circle r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g><text class="lbl" y="76">Tratamento</text><text class="sub" y="94">limpa e calcula</text></g><g transform="translate(720 60)"><rect class="rcard" width="290" height="330" rx="18"/><text class="ct" x="18" y="32">Painel · Visão do mês</text><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5000;0.5667;0.9333;0.9833;1"/><rect x="16" y="50" width="80" height="58" rx="10" class="kp"/><text class="ks" x="26" y="72">Vendas</text><text class="kv" x="26" y="96">R$ 184k</text></g><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5333;0.6000;0.9333;0.9833;1"/><rect x="105" y="50" width="80" height="58" rx="10" class="kp"/><text class="ks" x="115" y="72">Margem</text><text class="kv" x="115" y="96">31%</text></g><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5667;0.6333;0.9333;0.9833;1"/><rect x="194" y="50" width="80" height="58" rx="10" class="kp"/><text class="ks" x="204" y="72">Meta</text><text class="kv" x="204" y="96">87%</text></g><text class="ks" x="18" y="140">Vendas por semana</text><line x1="18" y1="268" x2="272" y2="268" stroke="rgba(111,168,255,.25)"/><g transform="translate(0 0)"><rect x="26" width="16" rx="3" fill="#6FA8FF" y="268" height="0"><animate attributeName="height" dur="6s" repeatCount="indefinite" values="0;0;52;52;0;0" keyTimes="0;0.5000;0.6333;0.9333;0.9833;1"/><animate attributeName="y" dur="6s" repeatCount="indefinite" values="268;268;216;216;268;268" keyTimes="0;0.5000;0.6333;0.9333;0.9833;1"/></rect><rect x="50" width="16" rx="3" fill="#6FA8FF" y="268" height="0"><animate attributeName="height" dur="6s" repeatCount="indefinite" values="0;0;70;70;0;0" keyTimes="0;0.5100;0.6433;0.9333;0.9833;1"/><animate attributeName="y" dur="6s" repeatCount="indefinite" values="268;268;198;198;268;268" keyTimes="0;0.5100;0.6433;0.9333;0.9833;1"/></rect><rect x="74" width="16" rx="3" fill="#6FA8FF" y="268" height="0"><animate attributeName="height" dur="6s" repeatCount="indefinite" values="0;0;60;60;0;0" keyTimes="0;0.5200;0.6533;0.9333;0.9833;1"/><animate attributeName="y" dur="6s" repeatCount="indefinite" values="268;268;208;208;268;268" keyTimes="0;0.5200;0.6533;0.9333;0.9833;1"/></rect><rect x="98" width="16" rx="3" fill="#6FA8FF" y="268" height="0"><animate attributeName="height" dur="6s" repeatCount="indefinite" values="0;0;88;88;0;0" keyTimes="0;0.5300;0.6633;0.9333;0.9833;1"/><animate attributeName="y" dur="6s" repeatCount="indefinite" values="268;268;180;180;268;268" keyTimes="0;0.5300;0.6633;0.9333;0.9833;1"/></rect><rect x="122" width="16" rx="3" fill="#6FA8FF" y="268" height="0"><animate attributeName="height" dur="6s" repeatCount="indefinite" values="0;0;78;78;0;0" keyTimes="0;0.5400;0.6733;0.9333;0.9833;1"/><animate attributeName="y" dur="6s" repeatCount="indefinite" values="268;268;190;190;268;268" keyTimes="0;0.5400;0.6733;0.9333;0.9833;1"/></rect><rect x="146" width="16" rx="3" fill="#6FA8FF" y="268" height="0"><animate attributeName="height" dur="6s" repeatCount="indefinite" values="0;0;104;104;0;0" keyTimes="0;0.5500;0.6833;0.9333;0.9833;1"/><animate attributeName="y" dur="6s" repeatCount="indefinite" values="268;268;164;164;268;268" keyTimes="0;0.5500;0.6833;0.9333;0.9833;1"/></rect></g><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6500;0.7167;0.9333;0.9833;1"/><rect x="166" y="150" width="108" height="28" rx="14" fill="rgba(91,228,155,.14)" stroke="rgba(91,228,155,.5)"/><text class="cs" x="180" y="169" fill="#5BE49B">▲ 12% no mês</text></g><text class="ks" x="18" y="300">Atualizado automaticamente · 06:00</text></g><circle r="9" fill="url(#scdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0000;0.1667;1"><mpath href="#sce0"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0100;0.1567;0.1667;1"/></circle><circle r="9" fill="url(#scdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0000;0.1667;1"><mpath href="#sce1"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0100;0.1567;0.1667;1"/></circle><circle r="9" fill="url(#scdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0000;0.1667;1"><mpath href="#sce2"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0100;0.1567;0.1667;1"/></circle><circle r="9" fill="url(#scdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1667;0.3333;1"><mpath href="#sce3"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1667;0.1767;0.3233;0.3333;1"/></circle><circle r="9" fill="url(#scdg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3333;0.5000;1"><mpath href="#sce4"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3433;0.4900;0.5000;1"/></circle></svg></div><div class="scnfoot"><span>Fontes conectadas: <b>3</b></span><span>Atualização: <b>diária</b></span><span>Relatórios à mão: <b>0</b></span><span>Exemplo ilustrativo</span></div></div></div>
+      <div class="svcp" role="tabpanel" id="s-cruz" aria-labelledby="ts-cruz" hidden><div class="svct"><h3>Cruzamento de dados</h3><p>Informações espalhadas em sistemas e planilhas diferentes, conectadas para mostrar o que estava escondido e apoiar decisões.</p><ul class="chips"><li>Integra várias fontes</li><li>Base única e confiável</li><li>IA aponta padrões e riscos</li></ul></div><div class="scn"><div class="scnbar"><i></i><i></i><i></i><b>Cenário · Visão única do cliente</b><span class="live"><i></i>Rodando</span></div><div class="scnwrap"><svg viewBox="0 0 1030 490" role="img"><defs><path id="sde0" d="M90 70 C210.0 70 210.0 230 330 230"/><path id="sde1" d="M90 230 C210.0 230 210.0 230 330 230"/><path id="sde2" d="M90 390 C210.0 390 210.0 230 330 230"/><path id="sde3" d="M330 230 C430.0 230 430.0 230 530 230"/><path id="sde4" d="M530 230 C610.0 230 610.0 225 690 225"/><radialGradient id="sddg"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#B9D3FF"/><stop offset="1" stop-color="#6FA8FF" stop-opacity="0"/></radialGradient></defs><path class="edge" d="M90 70 C210.0 70 210.0 230 330 230"/><path class="edge" d="M90 230 C210.0 230 210.0 230 330 230"/><path class="edge" d="M90 390 C210.0 390 210.0 230 330 230"/><path class="edge" d="M330 230 C430.0 230 430.0 230 530 230"/><path class="edge" d="M530 230 C610.0 230 610.0 225 690 225"/><g transform="translate(90 70)"><circle r="48" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0;0;0;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="34;34;38;60;60" keyTimes="0;0;0;0;1"/></circle><circle r="34" fill="#2F6BFF"/><circle r="34" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 5 1.5 5 4.5"/></g><text class="lbl" y="64">Clientes</text><text class="sub" y="82">CRM</text></g><g transform="translate(90 230)"><circle r="48" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0;0;0;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="34;34;38;60;60" keyTimes="0;0;0;0;1"/></circle><circle r="34" fill="#4F86FF"/><circle r="34" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6"/></g><text class="lbl" y="64">Vendas</text><text class="sub" y="82">sistema</text></g><g transform="translate(90 390)"><circle r="48" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0;0;0;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="34;34;38;60;60" keyTimes="0;0;0;0;1"/></circle><circle r="34" fill="#2F6BFF"/><circle r="34" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="6" rx="2"/><rect x="17" y="14" width="5" height="6" rx="2"/></g><text class="lbl" y="64">Suporte</text><text class="sub" y="82">chamados</text></g><g transform="translate(330 230)"><circle r="60" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.1657;0.1667;0.2867;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="46;46;50;72;72" keyTimes="0;0.1657;0.1667;0.2867;1"/></circle><circle r="46" fill="#4F86FF"/><circle r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 6c4 0 4 6 6 6M9 18c4 0 4-6 6-6"/></g><text class="lbl" y="76">Cruzamento</text><text class="sub" y="94">relaciona pelo cliente</text></g><g transform="translate(530 230)"><circle r="60" fill="none" stroke="#6FA8FF" stroke-width="2" opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;.8;0;0" keyTimes="0;0.3323;0.3333;0.4533;1"/><animate attributeName="r" dur="6s" repeatCount="indefinite" values="46;46;50;72;72" keyTimes="0;0.3323;0.3333;0.4533;1"/></circle><circle r="46" fill="#2F6BFF"/><circle r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-14 -14) scale(1.17)"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z"/><path d="M19 17l.9 2.1L22 20l-2.1.9L19 23l-.9-2.1L16 20l2.1-.9z"/></g><text class="lbl" y="76">Agente de IA</text><text class="sub" y="94">encontra padrões</text></g><g transform="translate(690 80)"><rect class="rcard" width="326" height="290" rx="18"/><text class="ct" x="18" y="32">Base única de clientes</text><text class="th" x="18" y="66">Cliente</text><text class="th" x="112" y="66">Compras</text><text class="th" x="180" y="66">Chamados</text><text class="th" x="256" y="66">Risco</text><line x1="16" y1="76" x2="310" y2="76" stroke="rgba(111,168,255,.25)"/><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5000;0.5667;0.9333;0.9833;1"/><text class="cv" x="18" y="104">Cliente A</text><text class="cv" x="132" y="104">12</text><text class="cv" x="204" y="104">1</text><circle cx="260" cy="99" r="5" fill="#5BE49B"/><text class="cs" x="270" y="104" fill="#5BE49B">baixo</text></g><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5417;0.6083;0.9333;0.9833;1"/><rect x="10" y="122" width="306" height="34" rx="8" fill="rgba(255,155,138,.10)"/><text class="cv" x="18" y="144">Cliente B</text><text class="cv" x="132" y="144">3</text><text class="cv" x="204" y="144">6</text><circle cx="260" cy="139" r="5" fill="#FF9B8A"/><text class="cs" x="270" y="144" fill="#FF9B8A">alto</text></g><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5833;0.6500;0.9333;0.9833;1"/><text class="cv" x="18" y="184">Cliente C</text><text class="cv" x="132" y="184">8</text><text class="cv" x="204" y="184">2</text><circle cx="260" cy="179" r="5" fill="#FFD27A"/><text class="cs" x="270" y="184" fill="#FFD27A">médio</text></g><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6250;0.6917;0.9333;0.9833;1"/><text class="cv" x="18" y="224">Cliente D</text><text class="cv" x="132" y="224">15</text><text class="cv" x="204" y="224">0</text><circle cx="260" cy="219" r="5" fill="#5BE49B"/><text class="cs" x="270" y="224" fill="#5BE49B">baixo</text></g><g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7000;0.7667;0.9333;0.9833;1"/><text class="cs" x="18" y="272" fill="#B9D3FF">IA: Cliente B precisa de atenção</text></g></g><circle r="9" fill="url(#sddg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0000;0.1667;1"><mpath href="#sde0"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0100;0.1567;0.1667;1"/></circle><circle r="9" fill="url(#sddg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0000;0.1667;1"><mpath href="#sde1"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0100;0.1567;0.1667;1"/></circle><circle r="9" fill="url(#sddg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0000;0.1667;1"><mpath href="#sde2"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0000;0.0100;0.1567;0.1667;1"/></circle><circle r="9" fill="url(#sddg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.1667;0.3333;1"><mpath href="#sde3"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1667;0.1767;0.3233;0.3333;1"/></circle><circle r="9" fill="url(#sddg)" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.3333;0.5000;1"><mpath href="#sde4"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3433;0.4900;0.5000;1"/></circle></svg></div><div class="scnfoot"><span>Fontes: <b>3</b></span><span>Clientes relacionados: <b>1.240</b></span><span>Alertas: <b>18</b></span><span>Exemplo ilustrativo</span></div></div></div>
+    </div>
   </div>
 </section>
 
-<section class="block" id="recursos">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="eyebrow">Por dentro das soluções</p>
-      <h2>Chega de planilhas soltas, e-mails perdidos e conferência à mão</h2>
-      <p>Veja como cada tipo de solução fica no dia a dia da sua empresa.</p>
-    </div>
 
-    <div class="feat">
-      <div class="ftxt reveal">
-        <span class="tagk">Automação de processos</span>
-        <h3>Fluxos que andam sozinhos, com regras e caminhos</h3>
-        <p class="d">O processo é desenhado com as decisões que ele precisa tomar: se está tudo certo, segue; se não, avisa a pessoa certa.</p>
-        <ul><li>Sem código e sem sistema caro</li><li>Integra e-mail, planilhas, WhatsApp e sistemas</li><li>Cada etapa registrada, com histórico</li></ul>
-      </div>
-      <div class="mock reveal" aria-hidden="true">
-        <div class="mbar"><i></i><i></i><i></i><b>Fluxo · Solicitação de compra</b></div>
-        <div class="mscreen">
-          <div class="wf" id="wf">
-            <div class="wn"><b>Pedido</b><small>Formulário</small></div><span class="wa"></span>
-            <div class="wn"><b>Validação</b><small>Regras + IA</small></div><span class="wa"></span>
-            <div class="wn"><b>Valor &lt; limite?</b><small>Decisão</small></div>
-            <div class="wdiv"><span class="y">Sim → aprova automático</span><span class="n">Não → envia ao gestor</span></div>
-            <div class="wn"><b>Aprovação</b><small>Gestor no celular</small></div><span class="wa"></span>
-            <div class="wn"><b>Registro</b><small>Planilha / sistema</small></div><span class="wa"></span>
-            <div class="wn"><b>Aviso</b><small>E-mail e WhatsApp</small></div>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="feat flip">
-      <div class="ftxt reveal">
-        <span class="tagk">Painéis e indicadores</span>
-        <h3>Os números do negócio num painel só</h3>
-        <p class="d">Indicadores atualizados sozinhos, com metas e alertas. Você abre e já sabe como está a empresa.</p>
-        <ul><li>Vendas, financeiro, operação e qualidade</li><li>Atualização automática, sem relatório à mão</li><li>No computador e no celular</li></ul>
-      </div>
-      <div class="mock reveal" aria-hidden="true">
-        <div class="mbar"><i></i><i></i><i></i><b>Painel · Visão do mês</b></div>
-        <div class="mscreen">
-          <div class="kpis">
-            <div class="kpi"><small>Faturamento</small><b>R$ 184 mil</b><em>+12%</em></div>
-            <div class="kpi"><small>Pedidos</small><b>1.248</b><em>+8%</em></div>
-            <div class="kpi"><small>Prazo médio</small><b>2,1 dias</b><em>−0,4</em></div>
-          </div>
-          <div class="charts">
-            <div class="chart"><small>Vendas por semana</small><div class="bars"><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:50%"></i><i style="--h:72%"></i><i style="--h:66%"></i><i style="--h:88%"></i><i style="--h:80%"></i></div></div>
-            <div class="chart"><small>Meta do mês</small><div class="donut"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" stroke="rgba(111,168,255,.15)"/><circle class="arc" cx="21" cy="21" r="15.9" pathLength="100"/></svg></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="feat">
-      <div class="ftxt reveal">
-        <span class="tagk">Auditorias automatizadas</span>
-        <h3>Conferência entre sistemas, sem olhar linha por linha</h3>
-        <p class="d">Os dados de ferramentas diferentes são cruzados automaticamente, e só as divergências chegam até você, já com a evidência.</p>
-        <ul><li>Cruza sistemas, planilhas e documentos</li><li>Aponta o que não bate, com o motivo</li><li>Evidências prontas para a auditoria</li></ul>
-      </div>
-      <div class="mock reveal" aria-hidden="true">
-        <div class="mbar"><i></i><i></i><i></i><b>Auditoria · Pedidos × Notas fiscais</b></div>
-        <div class="mscreen">
-          <table class="tbl"><thead><tr><th>Pedido</th><th>Sistema</th><th>Nota fiscal</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>#4021</td><td>R$ 2.450</td><td>R$ 2.450</td><td><span class="st ok">✓ Confere</span></td></tr>
-            <tr class="flag"><td>#4022</td><td>R$ 980</td><td>R$ 1.080</td><td><span class="st bad">! Valor diverge</span></td></tr>
-            <tr><td>#4023</td><td>R$ 5.120</td><td>R$ 5.120</td><td><span class="st ok">✓ Confere</span></td></tr>
-            <tr class="flag"><td>#4024</td><td>R$ 760</td><td>—</td><td><span class="st bad">! Sem nota</span></td></tr>
-            <tr><td>#4025</td><td>R$ 1.390</td><td>R$ 1.390</td><td><span class="st ok">✓ Confere</span></td></tr>
-          </tbody></table>
-          <div class="asum"><span>312 registros conferidos</span><span>2 divergências</span><span>Relatório enviado ✓</span></div>
-        </div>
-      </div>
-    </div>
 
-    <div class="feat flip">
-      <div class="ftxt reveal">
-        <span class="tagk">Agentes de IA</span>
-        <h3>Uma IA que lê, entende e faz a tarefa</h3>
-        <p class="d">Agentes de IA leem documentos e mensagens, extraem as informações e executam a próxima etapa do processo.</p>
-        <ul><li>Lê PDFs, e-mails e mensagens</li><li>Extrai e valida dados automaticamente</li><li>Responde dúvidas e encaminha casos</li></ul>
-      </div>
-      <div class="mock reveal" aria-hidden="true">
-        <div class="mbar"><i></i><i></i><i></i><b>Agente de IA · Financeiro</b></div>
-        <div class="mscreen chat">
-          <div class="doc"><i></i>boleto_fornecedor.pdf</div>
-          <div class="bub u">Pode lançar esse boleto?</div>
-          <div class="bub a">Li o documento. Encontrei:
-            <div class="fields"><span>Fornecedor: Alfa Ltda</span><span>Valor: R$ 3.200</span><span>Vencimento: 15/12</span><span>Centro: Compras</span></div>
-            <p style="margin-top:8px">Lançado no controle e agendado. <b>Avisei o financeiro ✓</b></p></div>
-          <div class="bub a" style="width:max-content"><span class="typing"><i></i><i></i><i></i></span></div>
-        </div>
-      </div>
-    </div>
 
-    <div class="feat">
-      <div class="ftxt reveal">
-        <span class="tagk">Alertas no celular</span>
-        <h3>Você fica sabendo na hora, de onde estiver</h3>
-        <p class="d">Aprovações, prazos e divergências chegam como aviso no celular, por WhatsApp, e-mail ou aplicativo.</p>
-        <ul><li>Aprove com um toque</li><li>Lembretes de prazos e vencimentos</li><li>Alertas quando algo sai do padrão</li></ul>
-      </div>
-      <div class="phonewrap reveal" aria-hidden="true">
-        <div class="phone">
-          <div class="notch"></div>
-          <p class="ptime">09:41</p>
-          <p class="pdate">terça-feira, 8 de dezembro</p>
-          <div class="notif"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1A3F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Aprovação pendente</b><span>Compra de R$ 4.800 aguarda você</span></div></div>
-          <div class="notif"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1A3F" stroke-width="2.5" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg></span><div><b>Divergência encontrada</b><span>Pedido #4022 com valor diferente da nota</span></div></div>
-          <div class="notif"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1A3F" stroke-width="2.5" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7"/></svg></span><div><b>Painel atualizado</b><span>Vendas da semana: +8%</span></div></div>
-        </div>
-      </div>
-    </div>
-    <p class="note reveal" style="margin-top:48px">Telas ilustrativas, com dados fictícios. Cada solução é desenhada para a realidade da sua empresa.</p>
-  </div>
-</section>
-
-<section class="block alt" id="areas">
+<section class="block" id="areas">
   <div class="wrap">
     <div class="head reveal">
       <p class="eyebrow">Soluções por área</p>
@@ -664,23 +599,7 @@ html:not(.assembling) .isvg{display:none}
   </div>
 </section>
 
-<section class="block" id="exemplos">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="eyebrow">Exemplos de uso</p>
-      <h2>Situações que dá para resolver</h2>
-      <p>Se alguma dessas parece com o dia a dia da sua empresa, a automação pode ajudar.</p>
-    </div>
-    <div class="ex">
-      <div class="exi reveal"><span class="n">01</span><div><h3>Relatórios semanais</h3><p class="from">Alguém passa horas juntando números de vários lugares.</p><p class="to"><b>Depois:</b> o relatório se monta sozinho e chega no seu e-mail.</p></div></div>
-      <div class="exi reveal"><span class="n">02</span><div><h3>Planilhas copiadas à mão</h3><p class="from">Os mesmos dados digitados em dois ou três sistemas.</p><p class="to"><b>Depois:</b> os sistemas conversam entre si, sem retrabalho.</p></div></div>
-      <div class="exi reveal"><span class="n">03</span><div><h3>Pedidos e aprovações</h3><p class="from">Solicitações perdidas no e-mail e no WhatsApp.</p><p class="to"><b>Depois:</b> um fluxo organizado, com avisos e histórico.</p></div></div>
-      <div class="exi reveal"><span class="n">04</span><div><h3>Mensagens de clientes</h3><p class="from">Muitas perguntas repetidas e respostas demoradas.</p><p class="to"><b>Depois:</b> a IA faz a triagem e responde o que é simples.</p></div></div>
-      <div class="exi reveal"><span class="n">05</span><div><h3>Números do mês</h3><p class="from">Ninguém sabe ao certo como estão vendas e despesas.</p><p class="to"><b>Depois:</b> um painel mostra tudo, sempre atualizado.</p></div></div>
-      <div class="exi reveal"><span class="n">06</span><div><h3>Avisos e lembretes</h3><p class="from">Cobranças, vencimentos e prazos dependem da memória.</p><p class="to"><b>Depois:</b> os lembretes saem sozinhos, na hora certa.</p></div></div>
-    </div>
-  </div>
-</section>
+
 
 <section class="block alt" id="na-pratica">
   <div class="wrap">
@@ -799,7 +718,7 @@ html:not(.assembling) .isvg{display:none}
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand"><a class="brand" href="#inicio"><svg viewBox="0 0 197.17 124.68" role="img" aria-label="Símbolo CLOUDS LOST"><use href="#logo" width="197.17" height="124.68"/></svg><b>CLOUDS LOST</b></a><p>Automação de processos, painéis de indicadores, cruzamento de dados e auditorias automatizadas para pequenos e médios negócios.</p></div>
-      <div><h4>Serviços</h4><ul><li><a href="#recursos">Automação de processos</a></li><li><a href="#recursos">Painéis e indicadores</a></li><li><a href="#recursos">Auditorias automatizadas</a></li><li><a href="#recursos">Agentes de IA</a></li></ul></div>
+      <div><h4>Serviços</h4><ul><li><a href="#servicos">Automação de processos</a></li><li><a href="#servicos">Painéis e indicadores</a></li><li><a href="#servicos">Auditorias automatizadas</a></li><li><a href="#servicos">Agentes de IA</a></li></ul></div>
       <div><h4>Navegação</h4><ul><li><a href="#areas">Soluções por área</a></li><li><a href="#na-pratica">Na prática</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#faq">Dúvidas</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5544988597466?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Clouds%20Lost%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.linkedin.com/in/mariana-de-souza-torres/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://cloudslost.com.br">cloudslost.com.br</a></li></ul></div>
     </div>
@@ -848,10 +767,17 @@ if('IntersectionObserver' in window){
 }else els.forEach(el=>el.classList.add('in'));
 
 
-// tabs
-const tabs=[...document.querySelectorAll('.tab')];
-const sel=tb=>{tabs.forEach(x=>{const on=x===tb;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const pn=document.getElementById(x.getAttribute('aria-controls'));pn.hidden=!on;if(on){pn.classList.remove('show');void pn.offsetWidth;pn.classList.add('show')}})};
-tabs.forEach((tb,i)=>{tb.addEventListener('click',()=>sel(tb));tb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n);n.focus()}})});
+// tabs (each tablist on its own)
+document.querySelectorAll('[role=tablist]').forEach(list=>{
+  const tabs=[...list.querySelectorAll('[role=tab]')];
+  const sel=(tb,user)=>{tabs.forEach(x=>{const on=x===tb;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const pn=document.getElementById(x.getAttribute('aria-controls'));pn.hidden=!on;if(on){pn.classList.remove('show');void pn.offsetWidth;pn.classList.add('show');pn.querySelectorAll('svg').forEach(s=>{try{s.setCurrentTime(0)}catch(e){}})}});if(user)list.dataset.user='1'};
+  tabs.forEach((tb,i)=>{tb.addEventListener('click',()=>sel(tb,true));tb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n,true);n.focus()}})});
+  if(list.classList.contains('svctabs')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let k=0,inView=false;
+    new IntersectionObserver(es=>es.forEach(e=>inView=e.isIntersecting),{threshold:.3}).observe(document.getElementById('svcwrap'));
+    setInterval(()=>{if(list.dataset.user||!inView)return;k=(k+1)%tabs.length;sel(tabs[k])},12000);
+  }
+});
 // workflow mock: walk through the nodes
 const wn=[...document.querySelectorAll('#wf .wn')];
 if(wn.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let k=0;setInterval(()=>{wn.forEach((n,j)=>n.classList.toggle('on',j===k));k=(k+1)%wn.length},900)}
@@ -871,7 +797,9 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ticking=false;
 const onS=()=>{const h=document.documentElement;prog.style.setProperty('--p',(h.scrollTop/(h.scrollHeight-h.clientHeight||1)).toFixed(4));
   if(!reduce&&scrollY<900){s.style.transform=`translateY(${scrollY*0.25}px)`}ticking=false};
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onS)}},{passive:true});onS();
+const scn=document.getElementById('scn');
+const zoom=()=>{if(!scn||reduce)return;const r=scn.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh-r.top)/(vh*0.8)));scn.style.setProperty('--z',(0.9+0.1*p).toFixed(3))};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{onS();zoom()})}},{passive:true});onS();zoom();
 
 
 // ---------- the hero cloud assembles in place from the background squares ----------
