@@ -364,6 +364,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fbottom{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--soft)}
 @media (max-width:820px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
 
+.li{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:all .2s;flex:none}
+.li:hover{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.li svg{width:18px;height:18px;fill:currentColor}
+@media (max-width:900px){.li{margin-left:auto}.li+.btn{margin-left:0}}
+@media (max-width:480px){.li{display:none}}
 /* ---------- mobile menu ---------- */
 .burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;place-items:center}
 .burger svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
@@ -464,6 +469,7 @@ html:not(.ready) .heromark{opacity:0}
       <a href="#sobre">Sobre</a>
       <a href="#faq">Dúvidas</a>
     </nav>
+    <a class="li" href="https://www.linkedin.com/in/mariana-de-souza-torres/" target="_blank" rel="noopener" aria-label="LinkedIn da Mariana Torres"><svg aria-hidden="true"><use href="#i-in"/></svg></a>
     <a class="btn" href="https://wa.me/5544988597466?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Clouds%20Lost%20e%20quero%20saber%20mais." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Fale comigo</a>
     <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -472,6 +478,7 @@ html:not(.ready) .heromark{opacity:0}
   <button class="burger x" id="mclose" type="button" aria-label="Fechar menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <a href="#servicos">Serviços</a><a href="#areas">Soluções</a><a href="#na-pratica">Na prática</a><a href="#como-funciona">Como funciona</a><a href="#sobre">Sobre</a><a href="#faq">Dúvidas</a>
   <a class="btn" href="https://wa.me/5544988597466?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Clouds%20Lost%20e%20quero%20saber%20mais." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Conversar no WhatsApp</a>
+  <a class="btn ghost" href="https://www.linkedin.com/in/mariana-de-souza-torres/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
 </nav>
 
 <main>
@@ -484,7 +491,7 @@ html:not(.ready) .heromark{opacity:0}
       <p class="lead">A Clouds Lost automatiza as tarefas repetitivas e de menor valor da sua empresa e transforma seus dados em painéis claros. Enquanto o robô trabalha, você e o seu time cuidam do que faz o negócio crescer.</p>
       <div class="btns">
         <a class="btn" href="https://wa.me/5544988597466?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Clouds%20Lost%20e%20quero%20saber%20mais." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Conversar no WhatsApp</a>
-        <a class="btn ghost" href="#servicos">Ver serviços</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/mariana-de-souza-torres/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
       </div>
       <p class="tagline">Lose the clouds. Find the way.</p>
     </div>
@@ -768,6 +775,7 @@ html:not(.ready) .heromark{opacity:0}
       <p class="txt">Sou formada em Gestão da Qualidade, auditora interna e estou cursando pós-graduação em Inteligência Artificial e Automação. Essa combinação me dá um olhar diferente: primeiro entendo onde o processo falha e onde o tempo se perde, depois uso a tecnologia para resolver.</p>
       <p class="txt">Com a Clouds Lost, levo essa experiência para pequenos e médios negócios, com soluções práticas, testadas na vida real, que liberam o seu tempo para o que realmente importa.</p>
       <ul class="creds"><li>Automações aplicadas em empresas de software</li><li>Auditorias automatizadas</li><li>Painéis de indicadores</li><li>Gestão da Qualidade · +5 anos</li><li>Auditora interna</li><li>Pós em IA e Automação (cursando)</li></ul>
+      <a class="btn ghost" style="margin-top:26px" href="https://www.linkedin.com/in/mariana-de-souza-torres/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-in"/></svg>Ver meu perfil no LinkedIn</a>
     </div>
   </div>
 </section>
