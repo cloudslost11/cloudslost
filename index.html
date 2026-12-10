@@ -370,9 +370,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .inclg li::before{content:"";position:absolute;left:14px;top:16px;width:20px;height:20px;border-radius:6px;background:rgba(111,168,255,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236FA8FF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
 .inclg span{color:var(--soft);font-size:13.5px;line-height:1.45}
 .pathl{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:none}
-.pathl li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start;padding:14px 16px;border-radius:14px;border:1px dashed rgba(111,168,255,.35);font-size:15px}
-.pathl li span{grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:var(--bg);font-weight:700;font-size:14px}
-.pathl small{color:var(--soft);font-size:13.5px}
+.pathl li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start;align-content:start;padding:14px 16px;border-radius:14px;border:1px dashed rgba(111,168,255,.35);font-size:15px}
+.pathl li span{grid-row:span 2;align-self:start;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:var(--bg);font-weight:700;font-size:14px}
+.pathl small{color:var(--soft);font-size:13.5px;line-height:1.5;margin-top:2px}
+.pathl li b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pathl li.optstep{border:1.5px solid var(--blue);background:rgba(111,168,255,.08)}
+.pathl li.optstep strong{color:var(--ink)}
+.nobrig{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bg);background:var(--blue);padding:3px 9px;border-radius:999px}
+.pathh .hl{display:block;width:fit-content;margin-top:10px;color:var(--ink);background:rgba(111,168,255,.14);border:1px solid rgba(111,168,255,.4);padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px}
 @media (max-width:860px){.inclg,.pathl{grid-template-columns:1fr}}
 .ponce{font-size:13px;font-weight:600;color:var(--blue);margin:-6px 0 10px}
 .pprice small{display:block;font-size:12.5px;font-weight:500;color:var(--soft);letter-spacing:.02em;margin-bottom:4px}
@@ -714,7 +719,7 @@ html:not(.assembling) .isvg{display:none}
     </div>
     <div class="minis reveal">
       <div><b>Preço fechado</b><span>Escopo, prazo e valor por escrito antes de começar. Sem surpresas no meio do caminho.</span></div>
-      <div class="opt"><span class="obadge">Opcional</span><b>Manutenção mensal</b><span>A partir de R$ 198/mês (3 horas). Pode ser personalizada, inclusive com menos horas, conforme a sua necessidade. Inclui monitoramento, ajustes e melhorias, com hora mais barata que a do projeto.</span></div>
+      <div class="opt"><span class="obadge">Opcional</span><b>Manutenção mensal</b><span>Plano personalizado pelas horas que você precisa, a partir de R$ 66/mês (1 hora). Inclui monitoramento, ajustes e melhorias, com hora mais barata que a do projeto.</span></div>
       <div><b>Ferramentas</b><span>n8n, Make, Power Automate, Apps Script, Power BI, Looker Studio, Google e Microsoft 365, agentes de IA. Usa outro sistema? A gente avalia no diagnóstico e trabalha com as ferramentas que sua empresa já tem.</span></div>
     </div>
   </div>
@@ -744,11 +749,11 @@ html:not(.assembling) .isvg{display:none}
       <article class="pkg reveal">
         <span class="ptag promo">Promoção de lançamento</span>
         <h3>Essencial <span class="pstart">ideal para começar</span></h3>
-        <p class="pfor">Automações simples do dia a dia</p>
+        <p class="pfor">Automações do dia a dia</p>
         <p class="pprice"><small>Projeto fechado · a partir de</small>R$ 500</p>
         <p class="ponce">Pagamento único · sem mensalidade</p>
         <p class="pnote">Lançamento promocional: de 09/12/2026 a 09/02/2027.</p>
-        <ul><li>1 automação simples: e-mails, notificações ou avisos automáticos</li><li>Até 2 ferramentas conectadas</li><li>Testes, documentação e treinamento</li><li>Prazo típico: até 1 semana</li></ul>
+        <ul><li>1 automação do dia a dia: e-mails, notificações ou avisos automáticos</li><li>Até 2 ferramentas conectadas</li><li>Testes, documentação e treinamento</li><li>Prazo típico: até 1 semana</li></ul>
         <p class="pex">Ex.: aviso automático por e-mail quando chega um pedido, lembrete de vencimento ou notificação para a equipe.</p>
         <a class="btn ghost" href="https://wa.me/5544988597466?text=Ol%C3%A1%2C%20Mariana%21%20Vim%20pelo%20site%20da%20Clouds%20Lost%20e%20tenho%20interesse%20no%20pacote%20Essencial%20na%20promo%C3%A7%C3%A3o%20de%20lan%C3%A7amento.%20Quero%20agendar%20o%20diagn%C3%B3stico%20gratuito." target="_blank" rel="noopener">Quero o Essencial</a>
       </article>
@@ -787,10 +792,10 @@ html:not(.assembling) .isvg{display:none}
       </ul>
     </div>
     <div class="path reveal">
-      <div class="pathh"><h3>Comece pequeno e evolua no seu ritmo</h3><p>O Essencial é a porta de entrada: um projeto curto para você conhecer o meu trabalho na prática, com baixo investimento.</p></div>
+      <div class="pathh"><h3>Comece pequeno e evolua no seu ritmo</h3><p>O Essencial é a porta de entrada: um projeto curto para você conhecer o meu trabalho na prática, com baixo investimento. <strong class="hl">Você paga só pelo projeto. Mensalidade não é obrigatória.</strong></p></div>
       <ol class="pathl">
         <li><span>1</span><b>Essencial</b><small>Resolva uma tarefa e veja o resultado.</small></li>
-        <li><span>2</span><b>Manutenção mensal</b><small>Opcional, a partir de R$ 198/mês.</small></li>
+        <li class="optstep"><span>2</span><b>Manutenção mensal <em class="nobrig">Opcional</em></b><small><strong>Não é obrigatória.</strong> O projeto é seu e funciona sem ela. Se quiser suporte contínuo, o plano é personalizado pelas horas que você precisa: <strong>a partir de R$ 66/mês (1 hora)</strong>, e você cancela quando quiser.</small></li>
         <li><span>3</span><b>Profissional ou Avançado</b><small>Quando fizer sentido automatizar mais.</small></li>
       </ol>
     </div>
@@ -809,7 +814,7 @@ html:not(.assembling) .isvg{display:none}
         <label class="q"><span>1. Conte a sua dor: o que hoje é manual ou difícil?</span>
           <textarea id="eDor" rows="3" placeholder="Ex.: Recebemos pedidos por e-mail e alguém digita tudo na planilha. Depois montamos um relatório toda sexta."></textarea></label>
         <div class="q"><span>2. O que você precisa?</span>
-          <div class="opts" data-g="tipo"><button type="button" data-v="simples" data-h="3">Automação simples (e-mail, aviso, notificação)</button><button type="button" data-v="auto" data-h="12" aria-pressed="true">Automação de processo</button><button type="button" data-v="painel" data-h="14">Painel de indicadores</button><button type="button" data-v="aud" data-h="14">Auditoria automatizada</button><button type="button" data-v="cruz" data-h="16">Cruzamento de dados</button></div></div>
+          <div class="opts" data-g="tipo"><button type="button" data-v="simples" data-h="3">Automação do dia a dia (e-mail, aviso, notificação)</button><button type="button" data-v="auto" data-h="12" aria-pressed="true">Automação de processo</button><button type="button" data-v="painel" data-h="14">Painel de indicadores</button><button type="button" data-v="aud" data-h="14">Auditoria automatizada</button><button type="button" data-v="cruz" data-h="16">Cruzamento de dados</button></div></div>
         <div class="q"><span>3. Quantas ferramentas ou sistemas estão envolvidos?</span>
           <div class="opts" data-g="ferr"><button type="button" data-v="1 ou 2" data-h="0" aria-pressed="true">1 ou 2</button><button type="button" data-v="3 ou 4" data-h="8">3 ou 4</button><button type="button" data-v="5 ou mais" data-h="18">5 ou mais</button></div></div>
         <div class="q"><span>4. O processo tem muitas regras ou exceções?</span>
@@ -876,9 +881,9 @@ html:not(.assembling) .isvg{display:none}
       <h2>Perguntas que costumam aparecer</h2>
     </div>
     <div class="faq">
-      <details class="reveal"><summary>Quanto custa?</summary><p class="ans">Na promoção de lançamento (de 09/12/2026 a 09/02/2027), os projetos começam em R$ 500 para automações simples, como e-mails, notificações e avisos (Essencial), R$ 1.800 (Profissional) e R$ 3.500 (Avançado). Para ter uma ideia do seu caso, use o simulador. O preço final é fechado por escrito depois do diagnóstico gratuito.</p></details>
+      <details class="reveal"><summary>Quanto custa?</summary><p class="ans">Na promoção de lançamento (de 09/12/2026 a 09/02/2027), os projetos começam em R$ 500 para automações do dia a dia, como e-mails, notificações e avisos (Essencial), R$ 1.800 (Profissional) e R$ 3.500 (Avançado). Para ter uma ideia do seu caso, use o simulador. O preço final é fechado por escrito depois do diagnóstico gratuito.</p></details>
       <details class="reveal"><summary>Preciso ter um sistema ou ERP?</summary><p class="ans">Não. Muitas automações funcionam com o que a empresa já usa: planilhas, e-mail, WhatsApp e Google ou Microsoft. Se você tiver um sistema, ele também pode ser integrado.</p></details>
-      <details class="reveal"><summary>Quanto tempo leva?</summary><p class="ans">Projetos simples ficam prontos em cerca de 2 semanas. Projetos maiores são entregues por etapas, para você já sentir o resultado no caminho.</p></details>
+      <details class="reveal"><summary>Quanto tempo leva?</summary><p class="ans">Projetos menores ficam prontos em 1 a 2 semanas. Projetos maiores são entregues por etapas, para você já sentir o resultado no caminho.</p></details>
       <details class="reveal"><summary>Meus dados ficam seguros?</summary><p class="ans">Sim. As soluções usam as suas próprias contas e ferramentas, com acesso só ao necessário, e o tratamento dos dados segue a LGPD.</p></details>
     </div>
   </div>
@@ -1124,7 +1129,7 @@ const CX=131.585,CY=131.66; // centre of the logo's viewBox
     }else document.getElementById('eVal').textContent=`${brl(vMin)} a ${brl(vMax)}`;
     document.getElementById('eHrs').textContent=`Cerca de ${hMin} a ${hMax} horas de trabalho`;
     const man=document.getElementById('eMan').checked,em=document.getElementById('eManV');
-    em.hidden=!man;em.innerHTML=man?`Manutenção mensal (opcional): <b>a partir de ${brl(3*MRATE)}/mês</b> (3 h). Pode ser personalizada, inclusive com menos horas.`:'';
+    em.hidden=!man;em.innerHTML=man?`Manutenção mensal (opcional): plano personalizado pelas horas que você precisa, <b>a partir de ${brl(MRATE)}/mês</b> (1 hora).`:'';
     const nome=document.getElementById('eNome').value.trim(),emp=document.getElementById('eEmp').value.trim(),dor=document.getElementById('eDor').value.trim();
     const msg=[`Olá, Mariana! Vim pelo site da Clouds Lost e quero o diagnóstico gratuito.`,
       nome&&`Nome: ${nome}`,emp&&`Empresa: ${emp}`,dor&&`Minha dor: ${dor}`,
